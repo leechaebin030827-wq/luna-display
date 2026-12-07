@@ -38,7 +38,7 @@
   <g clip-path="url(#screen)">
     <rect width="1080" height="1080" fill="url(#bg)"/>
     <circle cx="540" cy="510" r="326" fill="#7087EC" opacity=".08" filter="url(#blur)"/>
-    <text class="idle-label" x="540" y="262" text-anchor="middle" fill="#C7D4E8" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="30" font-weight="500">무엇을 도와드릴까요?</text>
+    <text class="idle-label" x="540" y="262" text-anchor="middle" fill="#C7D4E8" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="30" font-weight="500">말씀해 주세요</text>
     <text class="listen-label" x="540" y="262" text-anchor="middle" fill="#C7D4E8" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="30" font-weight="500">듣고 있어요</text>
     <text class="answer-label" x="540" y="262" text-anchor="middle" fill="#C7D4E8" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="30" font-weight="500">답변 중이에요</text>
     <text x="540" y="357" text-anchor="middle" clip-path="url(#promptClip)" fill="#F6F8FF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="43" font-weight="600">“오늘 일정 알려줘”</text>
