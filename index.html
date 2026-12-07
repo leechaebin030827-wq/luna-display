@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luna · 1080 × 1080</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #05070C; }
+    body { display: grid; place-items: center; font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; }
+    #viewport { width: 1080px; height: 1080px; position: relative; transform-origin: center; touch-action: pan-y; }
+    #stage { width: 1080px; height: 1080px; position: absolute; inset: 0; overflow: hidden; background: #05070C; }
+    .panel { position: absolute; inset: 0; width: 1080px; height: 1080px; transition: opacity 520ms ease; will-change: opacity; }
+    .panel[data-position="active"] { opacity: 1; z-index: 2; }
+    .panel[data-position="left"] { opacity: 0; z-index: 1; }
+    .panel[data-position="right"] { opacity: 0; z-index: 1; }
+    .screen { position: relative; width: 1080px; height: 1080px; border-radius: 50%; overflow: hidden; }
+    .screen img { display: block; width: 1080px; height: 1080px; }
+    .edge-glow { position: absolute; inset: 0; width: 1080px; height: 1080px; pointer-events: none; }
+    @media (prefers-reduced-motion: reduce) { .panel { transition-duration: 0ms; } }
+  </style>
+</head>
+<body>
+  <main id="viewport" aria-label="루나 1080 곱하기 1080 원형 디스플레이">
+    <div id="stage">
+      <section class="panel" data-position="active" aria-label="AI 어시스턴트 화면">
+        <div class="screen"><img src="luna-assistant.svg" alt="AI 어시스턴트가 듣고 답하는 화면" /><svg class="edge-glow" data-edge-glow="assistant" viewBox="0 0 1080 1080" aria-hidden="true"></svg></div>
+      </section>
+      <section class="panel" data-position="right" aria-label="날씨 화면" aria-hidden="true">
+        <div class="screen"><img src="luna-weather.svg" alt="서울 마포구 날씨" /></div>
+      </section>
+      <section class="panel" data-position="right" aria-label="대화 맥락 화면" aria-hidden="true">
+        <div class="screen"><img src="luna-context.svg" alt="전참시 관련 장면과 식당 메모가 나타나는 화면" /><svg class="edge-glow" data-edge-glow="context" viewBox="0 0 1080 1080" aria-hidden="true"></svg></div>
+      </section>
+    </div>
+  </main>
+  <script src="edge-glow.js" defer></script>
+  <script>
+    const viewport = document.querySelector('#viewport');
+    const panels = [...document.querySelectorAll('.panel')];
+    const durations = [11000, 8000, 12000];
+    let current = 0;
+    let timer;
+    let startX = null;
+    let startEdge = null;
+    let transitioning = false;
+    let playId = 0;
+    function fit() {
+      const scale = Math.min(1, innerWidth / 1080, innerHeight / 1080);
+      viewport.style.width = `${1080 * scale}px`;
+      viewport.style.height = `${1080 * scale}px`;
+      document.querySelector('#stage').style.transform = `scale(${scale})`;
+      document.querySelector('#stage').style.transformOrigin = 'top left';
+    }
+    function schedule() { clearTimeout(timer); timer = setTimeout(() => show((current + 1) % panels.length, 1), durations[current]); }
+    async function show(next, direction) {
+      if (next === current || transitioning) return;
+      transitioning = true;
+      clearTimeout(timer);
+      const previous = current;
+      const oldImage = panels[next].querySelector('img');
+      const freshImage = oldImage.cloneNode(false);
+      const source = oldImage.getAttribute('src').split('?')[0];
+      await new Promise(resolve => {
+        freshImage.onload = resolve;
+        freshImage.onerror = resolve;
+        freshImage.src = `${source}?restart=${++playId}`;
+      });
+      oldImage.replaceWith(freshImage);
+      panels[next].dataset.position = direction > 0 ? 'right' : 'left';
+      panels[next].style.transition = 'none';
+      panels[next].getBoundingClientRect();
+      panels[next].style.transition = '';
+      requestAnimationFrame(() => {
+        panels[previous].dataset.position = direction > 0 ? 'left' : 'right';
+        panels[previous].setAttribute('aria-hidden', 'true');
+        panels[next].dataset.position = 'active';
+        panels[next].removeAttribute('aria-hidden');
+        panels[next].querySelector('.edge-glow')?.dispatchEvent(new Event('luna:activate'));
+        current = next;
+        schedule();
+        setTimeout(() => { transitioning = false; }, 540);
+      });
+    }
+    viewport.addEventListener('pointerdown', event => {
+      const x = event.clientX - viewport.getBoundingClientRect().left;
+      const w = viewport.getBoundingClientRect().width;
+      startX = x;
+      startEdge = x < w * .18 ? 'left' : x > w * .82 ? 'right' : null;
+    });
+    viewport.addEventListener('pointerup', event => {
+      if (startX === null) return;
+      const x = event.clientX - viewport.getBoundingClientRect().left;
+      const delta = x - startX;
+      if (startEdge === 'right' && delta < -45) show((current + 1) % panels.length, 1);
+      else if (startEdge === 'left' && delta > 45) show((current + panels.length - 1) % panels.length, -1);
+      else if (Math.abs(delta) < 12 && startEdge === 'right') show((current + 1) % panels.length, 1);
+      else if (Math.abs(delta) < 12 && startEdge === 'left') show((current + panels.length - 1) % panels.length, -1);
+      startX = startEdge = null;
+    });
+    addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') show((current + 1) % panels.length, 1);
+      if (event.key === 'ArrowLeft') show((current + panels.length - 1) % panels.length, -1);
+    });
+    addEventListener('resize', fit);
+    fit(); schedule();
+  </script>
+</body>
+</html>

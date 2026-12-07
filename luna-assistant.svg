@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <style>
+      .orb-float { transform-origin: 540px 554px; animation: orb-motion 11s ease-in-out infinite; }
+      .idle-label { animation: idle-scene 11s ease-in-out infinite; }
+      .listen-label { animation: listen-scene 11s ease-in-out infinite; }
+      .answer-label { animation: answer-label-scene 11s ease-in-out infinite; }
+      .prompt-mask { animation: prompt-type 11s steps(25, end) infinite; }
+      .answer { animation: answer-scene 11s ease-in-out infinite; }
+      .waveform { animation: listen-scene 11s ease-in-out infinite; }
+      .orb-pulse { transform-origin: 540px 554px; animation: orb-breathe 11s ease-in-out infinite; }
+      .listen-a { transform-origin: 540px 554px; animation: listen-a 11s ease-in-out infinite; }
+      .listen-b { transform-origin: 540px 554px; animation: listen-b 11s ease-in-out infinite; }
+      .wave-bar { transform-box: fill-box; transform-origin: center; animation: wave 1.5s ease-in-out infinite alternate; }
+      .wave-bar:nth-child(2n) { animation-delay: -.7s; }
+      .wave-bar:nth-child(3n) { animation-delay: -.35s; }
+      @keyframes orb-motion { 0%, 10% { transform: translateY(0) scale(1); } 18% { transform: translateY(-9px) scale(1.07); } 25% { transform: translateY(4px) scale(.97); } 33% { transform: translateY(-13px) scale(1.09); } 41% { transform: translateY(2px) scale(.98); } 49%, 100% { transform: translateY(0) scale(1); } }
+      @keyframes orb-breathe { 0%, 10% { opacity: .73; transform: scale(1); } 19% { opacity: .92; transform: scale(1.16); } 27% { opacity: .69; transform: scale(.97); } 35% { opacity: .93; transform: scale(1.2); } 49%, 100% { opacity: .73; transform: scale(1); } }
+      @keyframes listen-a { 0%, 10% { transform: translate(0, 0) scale(1); } 22% { transform: translate(25px, -14px) scale(1.12); } 34% { transform: translate(-10px, 10px) scale(.94); } 49%, 100% { transform: translate(0, 0) scale(1); } }
+      @keyframes listen-b { 0%, 10% { transform: translate(0, 0) scale(1); } 23% { transform: translate(-22px, 12px) scale(.9); } 36% { transform: translate(18px, -10px) scale(1.12); } 49%, 100% { transform: translate(0, 0) scale(1); } }
+      @keyframes wave { to { transform: scaleY(.45); } }
+      @keyframes idle-scene { 0%, 7% { opacity: 1; } 12%, 93% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes listen-scene { 0%, 8% { opacity: 0; } 14%, 51% { opacity: 1; } 58%, 100% { opacity: 0; } }
+      @keyframes answer-label-scene { 0%, 51% { opacity: 0; } 58%, 91% { opacity: 1; } 99%, 100% { opacity: 0; } }
+      @keyframes prompt-type { 0%, 29% { width: 0; } 49%, 91% { width: 520px; } 100% { width: 0; } }
+      @keyframes answer-scene { 0%, 53% { opacity: 0; } 60%, 88% { opacity: 1; } 98%, 100% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .idle-label, .listen-label, .waveform { opacity: 0; } .answer-label { opacity: 1; } .prompt-mask { width: 520px; } .answer, .orb-float { opacity: 1; } }
+    </style>
+    <radialGradient id="edgeBlue"><stop stop-color="#74ABFF" stop-opacity=".6"/><stop offset=".48" stop-color="#5776F1" stop-opacity=".25"/><stop offset="1" stop-color="#5776F1" stop-opacity="0"/></radialGradient>
+    <radialGradient id="edgePink"><stop stop-color="#DA9CFF" stop-opacity=".55"/><stop offset=".48" stop-color="#C97FDA" stop-opacity=".24"/><stop offset="1" stop-color="#C97FDA" stop-opacity="0"/></radialGradient>
+    <clipPath id="screen"><circle cx="540" cy="540" r="540"/></clipPath>
+    <radialGradient id="bg" cx="50%" cy="39%" r="74%"><stop stop-color="#151D31"/><stop offset=".58" stop-color="#0D1423"/><stop offset="1" stop-color="#050910"/></radialGradient>
+    <radialGradient id="glow" cx="48%" cy="50%" r="55%"><stop stop-color="#D9E4FF" stop-opacity=".92"/><stop offset=".19" stop-color="#8EB7FF" stop-opacity=".85"/><stop offset=".48" stop-color="#5675E9" stop-opacity=".55"/><stop offset=".78" stop-color="#A375D9" stop-opacity=".22"/><stop offset="1" stop-color="#B870C7" stop-opacity="0"/></radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="30"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+    <clipPath id="promptClip"><rect class="prompt-mask" x="280" y="305" width="0" height="78"/></clipPath>
+  </defs>
+  <g clip-path="url(#screen)">
+    <rect width="1080" height="1080" fill="url(#bg)"/>
+    <circle cx="540" cy="510" r="326" fill="#7087EC" opacity=".08" filter="url(#blur)"/>
+    <text class="idle-label" x="540" y="262" text-anchor="middle" fill="#C7D4E8" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="30" font-weight="500">무엇을 도와드릴까요?</text>
+    <text class="listen-label" x="540" y="262" text-anchor="middle" fill="#C7D4E8" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="30" font-weight="500">듣고 있어요</text>
+    <text class="answer-label" x="540" y="262" text-anchor="middle" fill="#C7D4E8" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="30" font-weight="500">답변 중이에요</text>
+    <text x="540" y="357" text-anchor="middle" clip-path="url(#promptClip)" fill="#F6F8FF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="43" font-weight="600">“오늘 일정 알려줘”</text>
+    <g class="orb-float">
+      <circle class="orb-pulse" cx="540" cy="554" r="183" fill="url(#glow)" filter="url(#blur)" opacity=".73"/>
+      <ellipse class="listen-a" cx="484" cy="543" rx="139" ry="107" fill="url(#edgeBlue)" filter="url(#soft)" opacity=".9"/>
+      <ellipse class="listen-b" cx="601" cy="558" rx="126" ry="114" fill="url(#edgePink)" filter="url(#soft)" opacity=".8"/>
+      <circle cx="540" cy="554" r="107" fill="url(#glow)"/>
+      <circle cx="540" cy="554" r="35" fill="#DCE9FF" opacity=".48" filter="url(#soft)"/>
+    </g>
+    <g class="answer">
+      <text x="540" y="766" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="51" font-weight="600">오늘 오후 3시에</text>
+      <text x="540" y="834" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="51" font-weight="600">디자인 리뷰가 있어요.</text>
+      <text x="540" y="899" text-anchor="middle" fill="#ADB8CA" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="26">이어서 말씀해 주세요</text>
+    </g>
+    <g class="waveform" fill="#E7EEFF" opacity=".92" transform="translate(3.5 -397.5)">
+      <rect class="wave-bar" x="492" y="944.5" width="5" height="14" rx="2.5"/><rect class="wave-bar" x="506" y="939" width="5" height="25" rx="2.5"/>
+      <rect class="wave-bar" x="520" y="933.5" width="5" height="36" rx="2.5"/><rect class="wave-bar" x="534" y="930.5" width="5" height="42" rx="2.5"/>
+      <rect class="wave-bar" x="548" y="933.5" width="5" height="36" rx="2.5"/><rect class="wave-bar" x="562" y="939" width="5" height="25" rx="2.5"/>
+      <rect class="wave-bar" x="576" y="944.5" width="5" height="14" rx="2.5"/>
+    </g>
+  </g>
+</svg>

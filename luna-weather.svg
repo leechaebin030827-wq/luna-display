@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080">
+  <defs>
+    <style>
+      .weather-float { animation: float 6s ease-in-out infinite; }
+      .sun-breathe { transform-origin: 460px 455px; animation: breathe 5s ease-in-out infinite; }
+      @keyframes float { 50% { transform: translateY(-6px); } }
+      @keyframes breathe { 50% { transform: scale(1.07); opacity: .7; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+    <clipPath id="screen"><circle cx="540" cy="540" r="540"/></clipPath>
+    <radialGradient id="sun" cx="34%" cy="29%" r="75%"><stop stop-color="#FFFDF0"/><stop offset=".55" stop-color="#FFF4C9"/><stop offset="1" stop-color="#FFE9AD"/></radialGradient>
+    <linearGradient id="cloudGlass" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".48" stop-color="#F8FCFF"/><stop offset="1" stop-color="#DDEBF8"/></linearGradient>
+    <filter id="sunBlur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="34"/></filter>
+    <filter id="cloudShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <g clip-path="url(#screen)">
+    <rect width="1080" height="1080" fill="#101C31"/>
+    <g transform="translate(0 -50)">
+    <text x="540" y="240" text-anchor="middle" fill="#C3D3E8" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="31" font-weight="500">서울 마포구 · 오늘</text>
+    <g class="weather-float">
+      <circle class="sun-breathe" cx="460" cy="455" r="137" fill="#FFF2BE" opacity=".38" filter="url(#sunBlur)"/>
+      <circle cx="460" cy="455" r="105" fill="url(#sun)"/>
+      <path d="M199 832C89 832 0 745 0 641C0 536 87 443 194 443C207 443 219 444 233 447C244 374 307 319 382 319C409 319 434 326 456 337C484 254 564 195 659 195C771 195 863 285 863 397C863 425 858 451 849 477C946 483 1024 561 1024 656C1024 753 945 832 848 832Z" fill="#6683A5" opacity=".24" filter="url(#cloudShadow)" transform="translate(360 307) scale(.35)"/>
+      <path d="M199 832C89 832 0 745 0 641C0 536 87 443 194 443C207 443 219 444 233 447C244 374 307 319 382 319C409 319 434 326 456 337C484 254 564 195 659 195C771 195 863 285 863 397C863 425 858 451 849 477C946 483 1024 561 1024 656C1024 753 945 832 848 832Z" fill="url(#cloudGlass)" fill-opacity=".96" transform="translate(360 295) scale(.35)"/>
+    </g>
+    <text x="540" y="745" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="159" font-weight="300" letter-spacing="-10">23°</text>
+    <text x="540" y="808" text-anchor="middle" fill="#F6F9FF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="43" font-weight="600">구름 조금</text>
+    <text x="540" y="852" text-anchor="middle" fill="#B6C9DF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="27">최고 25°  ·  최저 17°</text>
+    <line x1="330" y1="880" x2="750" y2="880" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2"/>
+    <text x="410" y="928" text-anchor="middle" fill="#B6C9DF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="24">강수 확률</text>
+    <text x="410" y="965" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="34" font-weight="600">10%</text>
+    <line x1="540" y1="901" x2="540" y2="971" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="2"/>
+    <text x="670" y="928" text-anchor="middle" fill="#B6C9DF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="24">대기질</text>
+    <text x="670" y="965" text-anchor="middle" fill="#FFFFFF" font-family="Pretendard, Apple SD Gothic Neo, sans-serif" font-size="34" font-weight="600">좋음</text>
+    </g>
+  </g>
+</svg>
